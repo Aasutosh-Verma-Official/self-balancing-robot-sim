@@ -1,0 +1,174 @@
+{
+  "scenario": {
+    "seed": 42,
+    "sim_hz": 240,
+    "duration_s": 15.0,
+    "initial_pitch_deg": 11.0,
+    "waypoint_target_x_m": 1.5,
+    "max_total_torque_nm": 2.4,
+    "push_1": {
+      "start_s": 8.0,
+      "duration_s": 0.14,
+      "force_n": 16.0,
+      "impulse_ns": 2.24
+    },
+    "push_2": {
+      "start_s": 10.2,
+      "duration_s": 0.15,
+      "force_n": -32.0,
+      "impulse_ns": -4.8
+    }
+  },
+  "linear_system": {
+    "state_order": [
+      "p [m]",
+      "p_dot [m/s]",
+      "theta [rad]",
+      "theta_dot [rad/s]"
+    ],
+    "input_order": [
+      "tau_total [N*m]"
+    ],
+    "A_continuous": [
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -2.97547,
+        -13.261524,
+        0.252915
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        12.064631,
+        80.058916,
+        -1.025494
+      ]
+    ],
+    "B_continuous": [
+      [
+        0.0
+      ],
+      [
+        8.4305
+      ],
+      [
+        0.0
+      ],
+      [
+        -34.183122
+      ]
+    ],
+    "open_loop_poles": [
+      -10.763704,
+      -0.943032,
+      0.0,
+      7.705772
+    ],
+    "unstable_pole_rad_s": 7.705772,
+    "controllability_rank": "4/4",
+    "observability_rank_full": "4/4",
+    "observability_rank_minimal_p_theta": "4/4",
+    "lqr_discrete_max_eig_magnitude": 0.995027
+  },
+  "imu_sensor_fusion": {
+    "kalman_filter": {
+      "pitch_rmse_deg": 1.48,
+      "pitch_max_error_deg": 3.143,
+      "pitch_final_error_deg": 0.359,
+      "gyro_bias_rmse_full_deg_s": 1.048,
+      "gyro_bias_rmse_final_3s_deg_s": 0.185,
+      "gyro_bias_final_error_deg_s": 0.089
+    },
+    "complementary_filter": {
+      "pitch_rmse_deg": 2.753,
+      "pitch_max_error_deg": 9.329,
+      "pitch_final_error_deg": 1.486
+    },
+    "raw_gyro_integration": {
+      "pitch_rmse_deg": 21.664,
+      "pitch_max_error_deg": 37.68,
+      "pitch_final_error_deg": 37.68
+    },
+    "raw_accelerometer": {
+      "pitch_rmse_deg": 14.14,
+      "pitch_max_error_deg": 84.256,
+      "pitch_final_error_deg": 2.357
+    }
+  },
+  "controllers": {
+    "mpc": {
+      "controller": "Constrained QP MPC + Kalman IMU",
+      "survived": true,
+      "falls": 0,
+      "fall_time_s": null,
+      "pitch_rmse_deg": 5.624,
+      "max_pitch_deg": 17.013,
+      "position_rmse_cm": 22.38,
+      "max_position_error_cm": 68.53,
+      "hold_pitch_rmse_deg": 1.486,
+      "hold_position_rmse_cm": 4.98,
+      "push1_peak_pitch_deg": 6.093,
+      "push1_settling_time_s": 1.621,
+      "push2_peak_pitch_deg": 17.013,
+      "push2_settling_time_s": 1.746,
+      "rms_torque_nm": 0.418,
+      "peak_torque_nm": 2.4,
+      "torque_saturation_pct": 0.11,
+      "mean_solve_ms": 0.9757,
+      "p95_solve_ms": 1.0305
+    },
+    "lqr": {
+      "controller": "Discrete LQR (DARE) + Kalman IMU",
+      "survived": true,
+      "falls": 0,
+      "fall_time_s": null,
+      "pitch_rmse_deg": 5.707,
+      "max_pitch_deg": 16.317,
+      "position_rmse_cm": 25.68,
+      "max_position_error_cm": 67.83,
+      "hold_pitch_rmse_deg": 1.343,
+      "hold_position_rmse_cm": 6.72,
+      "push1_peak_pitch_deg": 5.058,
+      "push1_settling_time_s": 1.558,
+      "push2_peak_pitch_deg": 16.317,
+      "push2_settling_time_s": 1.804,
+      "rms_torque_nm": 0.438,
+      "peak_torque_nm": 2.4,
+      "torque_saturation_pct": 0.08,
+      "mean_solve_ms": 0.0051,
+      "p95_solve_ms": 0.0058
+    },
+    "pid": {
+      "controller": "Cascaded PID + Complementary Filter",
+      "survived": false,
+      "falls": 1,
+      "fall_time_s": 10.725,
+      "pitch_rmse_deg": 45.839,
+      "max_pitch_deg": 90.0,
+      "position_rmse_cm": 34.72,
+      "max_position_error_cm": 55.43,
+      "hold_pitch_rmse_deg": 85.432,
+      "hold_position_rmse_cm": 55.1,
+      "push1_peak_pitch_deg": 10.768,
+      "push1_settling_time_s": 1.812,
+      "push2_peak_pitch_deg": 90.0,
+      "push2_settling_time_s": null,
+      "rms_torque_nm": 0.527,
+      "peak_torque_nm": 2.4,
+      "torque_saturation_pct": 1.0,
+      "mean_solve_ms": 0.0128,
+      "p95_solve_ms": 0.0138
+    }
+  }
+}
